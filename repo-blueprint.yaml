@@ -245,6 +245,16 @@ modules:
     from: tests/api-edge
     to: tests/api-edge
     dependsOn: [api-edge, contracts, db]
+  # Structural guards on the Cloudflare account limits the fleet deploys
+  # under (orun-cloud saas-baselines-free-plan FP2): no cron triggers, every
+  # job worker's TickerDO bound. It reads every app component, so it lands
+  # with the edge.
+  - name: platform-limits-tests
+    mode: copy
+    source: baseline
+    from: tests/platform-limits
+    to: tests/platform-limits
+    dependsOn: [api-edge]
   - name: billing-worker
     mode: copy
     source: baseline
@@ -1335,7 +1345,7 @@ phases:
       await:  "Waiting for the edge to deploy and answer /health on both environments. About {{ .meta.expectedMinutes }} minutes."
       done:   "The edge is live on stage and prod, answering /health. {{ .meta.elapsed }}."
       failed: "The edge did not come up. The deploy log above says why."
-    modules: [api-edge, api-edge-tests]
+    modules: [api-edge, api-edge-tests, platform-limits-tests]
     requires:
       # 04-WORKERS, NOT 04-WORKERS-RESTORE, and the reason is what a gate can
       # know. The restore places no files, so orun derives it as `unknown` —

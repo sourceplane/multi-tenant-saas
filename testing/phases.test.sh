@@ -78,7 +78,9 @@ WAS = {
 # Declared since BE1 and placing nothing: their work is hooks. `discovery-roots`
 # is likewise new — the empty apps/infra/packages/tests roots orun's repo-scale
 # gate requires, which the scaffold flow used to create with a mkdir.
-ADDED = {"01-scaffold": ["discovery-roots"]}
+ADDED = {"01-scaffold": ["discovery-roots"], "05-edge": ["platform-limits-tests"]}
+# `platform-limits-tests` (orun-cloud saas-baselines-free-plan FP2) is new: the
+# cron and account-budget guards, taken from lumen.
 # FOLDED, deliberately: 07-domain's one component lands in 06-console since the
 # `domain` input went. It ships parked (it subscribes to no environment until
 # an owner wires a zone), so a landing of its own deployed nothing, and an
